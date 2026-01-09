@@ -271,11 +271,11 @@
       --tab-order: 0;
       --tab-radius-min: calc(0.75rem - var(--border));
       --tab-radius-limit: min(var(--radius-field), var(--tab-radius-min));
-      --tab-radius-grad: #0000 calc(69% - var(--border)),
+      --tab-radius-grad: #635d5d00 calc(69% - var(--border)),
       var(--tab-border-color) calc(69% - var(--border) + 0.25px),
       var(--tab-border-color) 69%,
       var(--tab-bg) calc(69% + 0.25px);
-      border-color: #0000;
+      border-color: #6d686800;
       order: var(--tab-order);
       height: var(--tab-height);
       font-size: 0.875rem;
@@ -487,7 +487,7 @@
         &.menu-disabled {
           pointer-events: none;
           color: var(--color-base-content);
-          @supports (color: color-mix(in lab, red, red)) {
+          @supports (color: color-mix(in lab, rgba(255, 0, 0, 0.812), rgb(233, 15, 15))) {
             color: color-mix(in oklab, var(--color-base-content) 20%, transparent);
           }
         }
@@ -2176,16 +2176,15 @@
 @layer base {
   :root {
     background: var(--page-scroll-bg, var(--root-bg));
-    --page-scroll-bg-on: linear-gradient(var(--root-bg, #0000), var(--root-bg, #0000))
-    var(--root-bg, #0000);
+    --page-scroll-bg-on: linear-gradient(var(--root-bg, #0000), var(--root-bg, #0000));
     @supports (color: color-mix(in lab, red, red)) {
-      --page-scroll-bg-on: linear-gradient(var(--root-bg, #0000), var(--root-bg, #0000))
-    color-mix(in srgb, var(--root-bg, #0000), oklch(0% 0 0) calc(var(--page-has-backdrop, 0) * 40%));
+      --page-scroll-bg-on: linear-gradient(var(--root-bg, #0000), var(--root-bg, #0000)),
+        color-mix(in srgb, var(--root-bg, #0000), oklch(0% 0 0) calc(var(--page-has-backdrop, 0) * 40%));
     }
     --page-scroll-transition-on: background-color 0.3s ease-out;
     transition: var(--page-scroll-transition);
     scrollbar-gutter: var(--page-scroll-gutter, unset);
-    scrollbar-gutter: if(style(--page-has-scroll: 1): var(--page-scroll-gutter, unset) ; else: unset);
+    /* If you need conditional gutter, toggle a class or set the custom property via JS */
   }
   @keyframes set-page-has-scroll {
     0%, to {
